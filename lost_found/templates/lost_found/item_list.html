@@ -1,0 +1,105 @@
+{% extends "lost_found/base.html" %}
+
+{% block title %}{% if mine %}Laporan saya{% else %}Lost &amp; Found{% endif %}{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">{% if mine %}LAPORAN PRIBADI{% else %}KOMUNITAS{% endif %}</p>
+    <h1>{% if mine %}Laporan saya{% else %}Lost &amp; Found{% endif %}</h1>
+    <p class="muted">
+      {% if mine %}
+        Kelola laporan barang yang pernah kamu pasang.
+      {% else %}
+        Cari barangmu yang hilang, atau bantu pemiliknya menemukan barang ini.
+      {% endif %}
+    </p>
+  </div>
+  <a class="button button-primary" href="{% url 'lost_found:create' %}">
+    Pasang laporan <span aria-hidden="true">↗</span>
+  </a>
+</section>
+
+<form class="filter-bar" method="get" aria-label="Cari dan saring barang">
+  <input
+    type="search"
+    name="q"
+    value="{{ filters.q }}"
+    placeholder="Cari nama, ciri-ciri, atau lokasi…"
+    aria-label="Kata kunci"
+  />
+  <select name="jenis" aria-label="Jenis laporan">
+    {% for value, label in kind_choices %}
+    <option value="{{ value }}" {% if value == filters.kind %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <select name="kategori" aria-label="Kategori">
+    {% for value, label in category_choices %}
+    <option value="{{ value }}" {% if value == filters.category %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <select name="status" aria-label="Status">
+    {% for value, label in status_choices %}
+    <option value="{{ value }}" {% if value == filters.status %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <button class="button button-dark button-small" type="submit">Cari</button>
+</form>
+
+<section class="item-grid" aria-label="Daftar barang">
+  {% for item in page_obj %}
+  <article class="item-card">
+    <a href="{% url 'lost_found:detail' item.pk %}">
+      {% if item.image %}
+      <img class="item-image" src="{{ item.image.url }}" alt="Foto {{ item.title }}" loading="lazy" />
+      {% else %}
+      <div class="item-image item-image-empty" aria-hidden="true">⌕</div>
+      {% endif %}
+      <div class="item-card-body">
+        <div class="item-meta">
+          <span class="pill {% if item.kind == 'lost' %}pill-peach{% else %}pill-green{% endif %}">
+            {{ item.get_kind_display }}
+          </span>
+          {% if item.status == 'resolved' %}
+          <span class="pill pill-lilac">Selesai</span>
+          {% elif item.status == 'handover' %}
+          <span class="pill pill-lilac">Diserahkan</span>
+          {% elif item.status == 'disputed' %}
+          <span class="pill pill-peach">Disengketakan</span>
+          {% else %}
+          <span class="small muted">{{ item.event_date|date:"d M Y" }}</span>
+          {% endif %}
+        </div>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.location }} · {{ item.get_category_display }}</p>
+      </div>
+    </a>
+  </article>
+  {% empty %}
+  <div class="empty-state">
+    <span class="empty-icon" aria-hidden="true">⌕</span>
+    <h2>Belum ada laporan</h2>
+    <p>
+      {% if filters.q or filters.kind or filters.category %}
+        Tidak ada yang cocok dengan pencarianmu. Coba kata kunci atau filter lain.
+      {% else %}
+        Jadilah yang pertama memasang info barang hilang atau ditemukan.
+      {% endif %}
+    </p>
+    <a class="button button-primary" href="{% url 'lost_found:create' %}">Pasang laporan</a>
+  </div>
+  {% endfor %}
+</section>
+
+{% if page_obj.has_other_pages %}
+<nav class="form-actions" aria-label="Halaman" style="justify-content: center; margin-top: 24px">
+  {% if page_obj.has_previous %}
+  <a class="button button-quiet button-small" href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">← Sebelumnya</a>
+  {% endif %}
+  <span class="muted small">Halaman {{ page_obj.number }} dari {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+  <a class="button button-quiet button-small" href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Berikutnya →</a>
+  {% endif %}
+</nav>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daftar · CoolYa!</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=9" />
+  </head>
+  <body>
+    {% include "core/site_header.html" %}
+
+    <main class="page-wrap">
+      <section class="form-shell form-shell-narrow">
+        <p class="eyebrow">AKUN CoolYa!</p>
+        <h1>Buat akun</h1>
+        <p class="muted">Daftar untuk mulai memakai CoolYa!.</p>
+
+        {% if form.errors %}
+        <div class="message error" role="alert">
+          Periksa kembali data yang kamu masukkan.
+        </div>
+        {% endif %}
+
+        <form method="post" class="form-stack">
+          {% csrf_token %} {{ form.as_p }}
+          <div class="form-actions">
+            <button class="button button-primary" type="submit">
+              Daftar ke CoolYa!
+            </button>
+            <a class="button button-quiet" href="{% url 'login' %}">Masuk</a>
+          </div>
+        </form>
+
+        <a href="/accounts/login"
+          ><p class="form-hint">Sudah punya akun? Masuk untuk lanjut.</p></a
+        >
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>CoolYa!</span>
+      <span>Ruang kecil untuk saling bantu dan bertumbuh.</span>
+    </footer>
+  </body>
+</html>

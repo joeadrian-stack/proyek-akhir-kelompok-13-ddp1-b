@@ -1,0 +1,29 @@
+<section class="typing-leaderboard" aria-labelledby="typing-leaderboard-title">
+  <div class="typing-leaderboard-heading">
+    <div>
+      <p class="eyebrow">REKOR AKUN</p>
+      <h2 id="typing-leaderboard-title">Leaderboard mengetik</h2>
+    </div>
+    <p class="typing-leaderboard-note">
+      Satu akun, satu skor terbaik. Skor dihitung dalam WPM.
+    </p>
+  </div>
+
+  <ol
+    class="typing-ranking"
+    id="typing-leaderboard-list"
+    aria-label="Peringkat skor mengetik"
+  >
+    {% for entry in leaderboard %}
+    <li>
+      <span class="rank">{{ forloop.counter }}</span>
+      <span class="typing-ranking-name">{{ entry.user.username }}</span>
+      <span class="typing-ranking-score">{{ entry.score }} WPM</span>
+      <span class="typing-ranking-accuracy">{{ entry.accuracy }}% akurasi</span>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="typing-leaderboard-empty" {% if leaderboard %}hidden{% endif %}>
+    Belum ada skor. Jadilah yang pertama bermain!
+  </p>
+</section>

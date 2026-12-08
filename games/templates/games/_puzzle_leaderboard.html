@@ -1,0 +1,34 @@
+<section class="typing-leaderboard" aria-labelledby="block-puzzle-leaderboard-title">
+  <div class="typing-leaderboard-heading">
+    <div>
+      <p class="eyebrow">REKOR AKUN</p>
+      <h2 id="block-puzzle-leaderboard-title">Leaderboard puzzle blok</h2>
+    </div>
+    <p class="typing-leaderboard-note">
+      Satu akun, satu waktu tercepat. Hanya ronde yang berhasil.
+    </p>
+  </div>
+
+  <ol
+    class="typing-ranking"
+    id="block-puzzle-leaderboard-list"
+    aria-label="Peringkat waktu puzzle blok"
+  >
+    {% for entry in puzzle_leaderboard %}
+    <li>
+      <span class="rank">{{ forloop.counter }}</span>
+      <span class="typing-ranking-name">{{ entry.user.username }}</span>
+      <span class="typing-ranking-score"
+        >{{ entry.completion_time_display }} dtk</span
+      >
+    </li>
+    {% endfor %}
+  </ol>
+  <p
+    class="typing-leaderboard-empty"
+    id="block-puzzle-leaderboard-empty"
+    {% if puzzle_leaderboard %}hidden{% endif %}
+  >
+    Belum ada rekor. Jadilah yang pertama menyelesaikan puzzle!
+  </p>
+</section>

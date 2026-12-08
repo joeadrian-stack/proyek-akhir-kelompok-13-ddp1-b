@@ -1,0 +1,36 @@
+{% load static %}<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}KerKool · CoolYa!{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=9">
+    <link rel="stylesheet" href="{% static 'participation/css/matil.css' %}">
+</head>
+
+<body class="{% block body_class %}participation-body{% endblock %}">
+
+{% include "core/site_header.html" %}
+
+<main class="page-wrap">
+
+    {% if messages %}
+        <div class="messages" role="status">
+            {% for message in messages %}
+                <p class="message message-{{ message.level_tag }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<footer class="site-footer">
+    <span>CoolYa!</span>
+    <span>KerKool · Kerja & Kelompok.</span>
+</footer>
+
+</body>
+</html>

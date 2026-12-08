@@ -1,0 +1,86 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pengingat saya · CoolYa!</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=9">
+</head>
+<body>
+    {% include "core/site_header.html" %}
+
+    <main class="page-wrap">
+        {% if messages %}
+            <div class="messages" role="status">
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">PENGINGAT PRIBADI</p>
+                <h1>Jadwal ke WhatsApp</h1>
+                <p class="muted">Atur pengingat dan lihat statusnya di sini.</p>
+            </div>
+            <a class="button button-primary" href="{% url 'notifications:create' %}">
+                Buat pengingat <span aria-hidden="true">↗</span>
+            </a>
+        </section>
+
+        <section class="reminder-list" aria-label="Daftar pengingat">
+            {% for reminder in reminders %}
+                <article class="reminder-card">
+                    <div class="reminder-date" aria-label="{{ reminder.remind_at|date:'d F Y, H:i' }}">
+                        <strong>{{ reminder.remind_at|date:"j" }}</strong>
+                        <span>{{ reminder.remind_at|date:"M" }}</span>
+                    </div>
+
+                    <div class="reminder-copy">
+                        <div class="reminder-title-row">
+                            <h2>{{ reminder.title }}</h2>
+                            <span class="status-badge status-{{ reminder.status }}">
+                                {{ reminder.get_status_display }}
+                            </span>
+                        </div>
+                        <p>{{ reminder.remind_at|date:"l, d F Y · H:i" }} WIB</p>
+                        <small>Dikirim ke {{ reminder.phone_number }}</small>
+                        {% if reminder.status == "failed" and reminder.last_error %}
+                            <small class="error-text">{{ reminder.last_error }}</small>
+                        {% endif %}
+                    </div>
+
+                    {% if reminder.status == "pending" %}
+                        <div class="reminder-actions">
+                            <a class="button button-quiet button-small" href="{% url 'notifications:update' reminder.pk %}">Ubah</a>
+                            <form method="post" action="{% url 'notifications:cancel' reminder.pk %}">
+                                {% csrf_token %}
+                                <button class="button button-quiet button-small" type="submit">Batalkan</button>
+                            </form>
+                        </div>
+                    {% elif reminder.status == "failed" %}
+                        <form method="post" action="{% url 'notifications:retry' reminder.pk %}">
+                            {% csrf_token %}
+                            <button class="button button-quiet button-small" type="submit">Coba lagi</button>
+                        </form>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <div class="empty-state">
+                    <span class="empty-icon" aria-hidden="true">◷</span>
+                    <h2>Belum ada pengingat</h2>
+                    <p>Buat pengingat pertama, lalu jadwalnya akan muncul di halaman ini.</p>
+                    <a class="button button-primary" href="{% url 'notifications:create' %}">Atur jadwal</a>
+                </div>
+            {% endfor %}
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span>CoolYa!</span>
+        <span>Pengingatmu hanya terlihat oleh akunmu.</span>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Tugas Baru | CoolYa!</title>
+
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=9">
+    <link rel="stylesheet" href="{% static 'participation/css/forms.css' %}">
+</head>
+<body class="participation-form-body">
+
+{% include "core/site_header.html" with header_class="form-site-header" %}
+
+<div class="form-page">
+    <main class="form-card task-form-card">
+
+        <a href="{% url 'participation:dashboard' %}" class="back-link">
+            ← Kembali ke Dashboard
+        </a>
+
+        <div class="form-icon">✎</div>
+
+        <p class="form-eyebrow">KERKOL · COOLYA!</p>
+        <h1>Buat Tugas Baru</h1>
+
+        <p class="form-description">
+            Rencanakan tugas kelompokmu, tentukan penanggung jawab,
+            dan mulai kerjakan bersama!
+        </p>
+
+        <div class="team-info">
+            <span class="team-info-label">KELOMPOK</span>
+            <strong>{{ team.name }}</strong>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-fields">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="form-submit">
+                Simpan Tugas →
+            </button>
+        </form>
+
+        <p class="form-note">
+            Peer review dibuka setelah deadline tugas. Jika deadline peer review dikosongkan, sistem memakai batas otomatis 3 hari setelah deadline tugas.
+        </p>
+
+    </main>
+</div>
+
+</body>
+</html>

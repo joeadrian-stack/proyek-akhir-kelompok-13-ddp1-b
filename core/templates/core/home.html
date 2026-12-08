@@ -1,0 +1,105 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CoolYa! · ruang tumbuh bersama</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=9" />
+  </head>
+  <body>
+    {% include "core/site_header.html" %}
+
+    <main class="page-wrap">
+      <section class="hero" id="tentang">
+        <div class="hero-copy">
+          <p class="eyebrow">Tempat kumpul ide, teman, dan hal baik</p>
+          <h1>Belajar bareng.<br /><span>Bergerak bareng.</span></h1>
+          <p class="hero-text">
+            CoolYa! menyatukan jadwal, barang hilang, kerja kelompok, dan game
+            dalam satu ruang.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#fitur">
+              Jelajahi CoolYa! ↗
+            </a>
+          </div>
+          <div class="hero-note">
+            <span class="status-dot"></span>
+            Satu tempat untuk urusan sehari-hari
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="hero-card card-top">
+            <span class="mini-icon">✦</span>
+            <span>temukan yang hilang</span>
+          </div>
+          <div class="hero-card card-bottom">
+            <span class="mini-icon mini-icon-orange">↗</span>
+            <span>ingat jadwal penting</span>
+          </div>
+          <div class="hero-sticker">
+            CoolYa!<br /><small>tumbuh bareng</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-heading" id="fitur">
+        <div>
+          <p class="eyebrow">Empat cara untuk mulai</p>
+          <h2>Semua yang dibutuhkan, ada di sini.</h2>
+        </div>
+        <p class="section-aside">Pilih fitur, lalu lanjutkan kegiatanmu.</p>
+      </section>
+
+      <section class="feature-grid">
+        <a
+          class="feature-card feature-peach"
+          href="{% url 'notifications:create' %}"
+        >
+          <span class="feature-index">01 / PENGINGAT</span>
+          <span class="feature-icon">◷</span>
+          <h3>Jadwal ke WhatsApp</h3>
+          <p>Buat pengingat untuk jadwal dan hal penting.</p>
+          <span class="feature-link">Atur jadwal ↗</span>
+        </a>
+
+        <a class="feature-card feature-lime" href="{% url 'lost_found:list' %}">
+          <span class="feature-index">02 / KOMUNITAS</span>
+          <span class="feature-icon">⌕</span>
+          <h3>Lost &amp; Found</h3>
+          <p>Pasang info barang yang hilang atau ditemukan.</p>
+          <span class="feature-link">Cari barang ↗</span>
+        </a>
+
+        <a
+          class="feature-card feature-lilac"
+          href="{% url 'participation:dashboard' %}"
+        >
+          <span class="feature-index">03 / KOLABORASI</span>
+          <span class="feature-icon">◎</span>
+          <h3>Kerja kelompok</h3>
+          <p>Catat pembagian tugas dan progres tim.</p>
+          <span class="feature-link">Lihat grup ↗</span>
+        </a>
+
+        <a class="feature-card feature-blue" href="{% url 'games:index' %}">
+          <span class="feature-index">04 / REHAT</span>
+          <span class="feature-icon">✳</span>
+          <h3>Game singkat</h3>
+          <p>Main ketik cepat dan kumpulkan skor terbaikmu.</p>
+          <span class="feature-link">Main sekarang ↗</span>
+        </a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>CoolYa!</span>
+      <span>Ruang kecil untuk saling bantu dan bertumbuh.</span>
+    </footer>
+  </body>
+</html>

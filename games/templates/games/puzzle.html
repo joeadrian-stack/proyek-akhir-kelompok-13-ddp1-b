@@ -1,0 +1,79 @@
+{% extends "lost_found/base.html" %} {% load static %} {% block title %}Puzzle Blok 4×4 ·
+KOYA{% endblock %} {% block content %}
+<section class="page-heading puzzle-heading">
+  <div>
+    <p class="eyebrow">Tantangan susun blok</p>
+    <h1>Puzzle 4×4</h1>
+    <p class="muted">
+      Susun bentuk tile acak sampai papan terisi penuh sebelum waktunya habis.
+    </p>
+  </div>
+  <a class="back-link" href="{% url 'games:index' %}">← Kembali ke game</a>
+</section>
+
+<section
+  class="puzzle-layout"
+  data-block-puzzle
+  data-score-url="{% url 'games:submit_block_puzzle_score' %}"
+  data-authenticated="{% if user.is_authenticated %}true{% else %}false{% endif %}"
+>
+  {% if user.is_authenticated %}
+  <form id="puzzle-csrf-form" hidden>{% csrf_token %}</form>
+  {% endif %}
+  <div class="panel puzzle-panel">
+    <div class="puzzle-topline">
+      <div>
+        <p class="eyebrow">PAPAN PERMAINAN</p>
+        <p class="puzzle-status" data-puzzle-status aria-live="polite">
+          Tekan “Mulai” untuk bermain. Piece bisa diseret ke papan atau dipilih
+          lalu ditempatkan.
+        </p>
+      </div>
+      <div class="puzzle-timer" aria-label="Sisa waktu">
+        <span data-timer>90</span><small>detik</small>
+      </div>
+    </div>
+
+    <div
+      class="puzzle-board"
+      data-puzzle-board
+      role="grid"
+      aria-label="Papan puzzle 4 kali 4"
+    ></div>
+
+    <div class="puzzle-actions">
+      <button class="button button-primary" type="button" data-start-game>
+        Mulai
+      </button>
+      <button
+        class="button button-quiet"
+        type="button"
+        data-rotate-piece
+        disabled
+      >
+        Putar <kbd>R</kbd>
+      </button>
+    </div>
+
+    <p class="puzzle-help">
+      Seret piece ke papan. Bisa juga pilih piece lalu klik sel tujuan. Tekan
+      <kbd>R</kbd> untuk memutarnya.
+    </p>
+    <p class="puzzle-result" data-puzzle-result aria-live="polite"></p>
+    <p class="typing-status" data-score-status aria-live="polite"></p>
+  </div>
+
+  <aside class="panel puzzle-tray-panel">
+    <p class="eyebrow">BENTUK ACAK</p>
+    <h2>Susun semuanya</h2>
+    <div class="piece-tray" data-piece-tray></div>
+    <p class="puzzle-tray-note">
+      Jika piece sudah di papan, klik piece itu untuk mengambilnya lagi.
+    </p>
+  </aside>
+</section>
+
+{% include "games/_puzzle_leaderboard.html" %}
+
+<script src="{% static 'js/block_puzzle.js' %}?v=2" defer></script>
+{% endblock %}

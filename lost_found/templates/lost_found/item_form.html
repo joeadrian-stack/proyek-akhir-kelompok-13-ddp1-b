@@ -1,0 +1,36 @@
+{% extends "lost_found/base.html" %}
+
+{% block title %}{% if item %}Ubah laporan{% else %}Pasang laporan{% endif %}{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{% if item %}{% url 'lost_found:detail' item.pk %}{% else %}{% url 'lost_found:list' %}{% endif %}">
+  ← Kembali
+</a>
+
+<section class="form-shell narrow">
+  <p class="eyebrow">LOST &amp; FOUND</p>
+  <h1>{% if item %}Ubah laporan{% else %}Pasang laporan{% endif %}</h1>
+  <p class="muted">
+    Isi sejelas mungkin supaya barang cepat kembali ke pemiliknya.
+  </p>
+
+  <form method="post" enctype="multipart/form-data" class="form-stack">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+    <p>
+      {{ field.label_tag }}
+      {{ field }}
+      {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+      {{ field.errors }}
+    </p>
+    {% endfor %}
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">
+        {% if item %}Simpan perubahan{% else %}Pasang laporan{% endif %}
+      </button>
+      <a class="button button-quiet" href="{% if item %}{% url 'lost_found:detail' item.pk %}{% else %}{% url 'lost_found:list' %}{% endif %}">Batal</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

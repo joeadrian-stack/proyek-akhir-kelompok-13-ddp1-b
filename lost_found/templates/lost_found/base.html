@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Lost &amp; Found{% endblock %} · CoolYa!</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=11" />
+  </head>
+  <body>
+    {% include "core/site_header.html" %}
+
+    <main class="page-wrap">
+      {% if messages %}
+      <div class="messages" role="status">
+        {% for message in messages %}
+        <p class="message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <span>CoolYa!</span>
+      <span>Bantu barang kembali ke pemiliknya.</span>
+    </footer>
+  </body>
+</html>

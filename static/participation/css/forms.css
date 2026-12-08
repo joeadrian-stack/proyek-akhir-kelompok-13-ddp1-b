@@ -1,0 +1,430 @@
+.form-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 48px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f8f2;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 520px;
+  box-sizing: border-box;
+  padding: 40px;
+  background: #ffffff;
+  border: 1px solid #e6e9e1;
+  border-radius: 24px;
+  box-shadow: 0 12px 35px rgba(29, 51, 46, 0.06);
+}
+
+.form-card * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #78847e;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: #52785d;
+}
+
+.form-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: #e8f0e6;
+  color: #668b70;
+  font-size: 25px;
+  margin-bottom: 22px;
+}
+
+.form-eyebrow {
+  color: #668b70;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.form-card h1 {
+  color: #1d332e;
+  font-size: 30px;
+  margin: 0 0 12px;
+}
+
+.form-description {
+  color: #78847e;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.form-fields p {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+
+.form-fields label {
+  color: #354b43;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-fields input,
+.form-fields select,
+.form-fields textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #dfe5dc;
+  border-radius: 11px;
+  background: #fbfcf9;
+  color: #1d332e;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-fields input:focus,
+.form-fields select:focus,
+.form-fields textarea:focus {
+  border-color: #82a88a;
+  box-shadow: 0 0 0 3px rgba(130, 168, 138, 0.15);
+}
+
+.form-submit {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 12px;
+  background: #668b70;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.form-submit:hover {
+  background: #52785d;
+  transform: translateY(-2px);
+}
+
+.form-note {
+  margin-top: 24px;
+  color: #929c94;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .form-card {
+    padding: 26px 22px;
+  }
+
+  .form-card h1 {
+    font-size: 25px;
+  }
+}
+
+/* Informasi kelompok */
+.team-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px 17px;
+  margin-bottom: 28px;
+  background: #f0f5ed;
+  border: 1px solid #e0e9dc;
+  border-radius: 13px;
+}
+
+.team-info-label {
+  color: #78847e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.team-info strong {
+  color: #355c43;
+  font-size: 15px;
+}
+
+/* Halaman buat tugas */
+.task-form-card {
+  max-width: 600px;
+}
+
+.task-form-card .form-description {
+  margin-bottom: 24px;
+}
+
+/* Jarak antar input */
+.task-form-card .form-fields p {
+  margin-bottom: 20px;
+}
+
+/* Checkbox anggota */
+.task-form-card .form-fields input[type="checkbox"] {
+  width: auto;
+  accent-color: #668b70;
+  margin-right: 8px;
+}
+
+.task-form-card .form-fields label {
+  line-height: 1.6;
+}
+
+/* Area deskripsi */
+.task-form-card .form-fields textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Input tanggal */
+.task-form-card .form-fields input[type="datetime-local"],
+.task-form-card .form-fields input[type="date"] {
+  min-height: 44px;
+}
+
+/* Halaman Buat Kelompok */
+.team-create-card {
+  max-width: 560px;
+}
+
+.team-create-card .form-description {
+  margin-bottom: 30px;
+}
+
+.team-create-card .form-fields p {
+  margin-bottom: 22px;
+}
+
+.team-create-card .form-fields textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.team-create-card .form-fields input,
+.team-create-card .form-fields select,
+.team-create-card .form-fields textarea {
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+/* Forms follow the same shell as the KerKool dashboard. */
+.participation-form-body {
+  min-height: 100vh;
+  background: #f7f8f2;
+  color: #203b32;
+}
+
+.form-site-header {
+  width: min(1120px, calc(100% - 48px));
+  min-height: 76px;
+  padding: 0;
+  margin: 0 auto;
+  background: transparent;
+  border-bottom: 1px solid #e7eae1;
+}
+
+.form-site-header .brand {
+  gap: 10px;
+  color: #203b32;
+  font-size: 1.55rem;
+  font-weight: 850;
+  letter-spacing: -0.08em;
+}
+
+.form-site-header .brand-mark {
+  width: 33px;
+  height: 33px;
+  border-radius: 12px 12px 12px 4px;
+  background: #d9f36e;
+  color: #203b32;
+}
+
+.form-site-header .main-nav {
+  align-items: center;
+  gap: 24px;
+}
+
+.form-page {
+  min-height: calc(100vh - 76px);
+  padding: 42px 20px 68px;
+  align-items: flex-start;
+}
+
+.form-card {
+  position: relative;
+  padding: 40px 42px 36px;
+  border-color: #e7eae1;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(32, 59, 50, 0.045);
+}
+
+.form-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  border-radius: 22px 22px 0 0;
+  background: #e9e4f8;
+  content: "";
+}
+
+.task-form-card::before {
+  background: #fae0d2;
+}
+.form-icon {
+  background: #e9e4f8;
+  color: #7c75c5;
+}
+.task-form-card .form-icon {
+  background: #fae0d2;
+  color: #a56e4b;
+}
+.form-eyebrow {
+  color: #668b70;
+}
+.form-card h1 {
+  letter-spacing: -0.045em;
+}
+.form-submit {
+  background: #d9f36e;
+  color: #203b32;
+}
+.form-submit:hover {
+  background: #cfee59;
+}
+
+@media (max-width: 680px) {
+  .form-site-header {
+    width: calc(100% - 32px);
+    min-height: 68px;
+    padding: 10px 0;
+  }
+
+  .form-site-header .main-nav {
+    gap: 16px;
+  }
+  .form-page {
+    min-height: calc(100vh - 68px);
+    padding: 28px 16px 48px;
+  }
+  .form-card {
+    padding: 34px 22px 28px;
+  }
+}
+
+/* Shared form treatment for all KerKool entry points. */
+.participation-form-body {
+  background: #f7f8f3;
+  color: #172d2a;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+.form-site-header {
+  width: min(1180px, calc(100% - 48px));
+  border-color: #e4e9e1;
+}
+.form-site-header .main-nav {
+  gap: 22px;
+}
+.form-page {
+  min-height: calc(100vh - 76px);
+  padding: 40px 20px 64px;
+  align-items: flex-start;
+}
+.form-card {
+  max-width: 560px;
+  padding: 40px;
+  border: 1px solid #e4e9e1;
+  border-radius: 24px;
+  box-shadow: 0 8px 25px rgba(23, 45, 42, 0.035);
+}
+.form-card h1 {
+  color: #172d2a;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-size: clamp(30px, 5vw, 40px);
+  letter-spacing: -0.05em;
+}
+.form-eyebrow {
+  color: #5c6d66;
+  font-size: 12px;
+}
+.form-description {
+  color: #5c6d66;
+  font-size: 15px;
+}
+.form-fields label {
+  color: #172d2a;
+  font-size: 14px;
+}
+.form-fields input,
+.form-fields select,
+.form-fields textarea {
+  min-height: 46px;
+  border-color: #e4e9e1;
+  border-radius: 12px;
+  color: #172d2a;
+  font-size: 15px;
+}
+.form-submit {
+  min-height: 46px;
+  border-radius: 999px;
+  background: #d6f36f;
+  color: #172d2a;
+  font-size: 14px;
+  font-weight: 800;
+}
+.form-submit:hover {
+  background: #c9e95b;
+}
+.form-note {
+  color: #5c6d66;
+  font-size: 13px;
+}
+.team-info {
+  background: #e9eddf;
+  border-color: #e4e9e1;
+}
+.team-info strong {
+  color: #172d2a;
+}
+.form-card :focus-visible {
+  outline: 3px solid #82a88a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .form-site-header {
+    width: calc(100% - 32px);
+    min-height: 68px;
+  }
+  .form-page {
+    min-height: calc(100vh - 68px);
+    padding: 26px 16px 48px;
+  }
+  .form-card {
+    padding: 32px 22px 28px;
+    border-radius: 22px;
+  }
+}

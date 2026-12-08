@@ -1,0 +1,54 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabung Kelompok | CoolYa!</title>
+
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=9">
+    <link rel="stylesheet" href="{% static 'participation/css/forms.css' %}">
+</head>
+<body class="participation-form-body">
+
+{% include "core/site_header.html" with header_class="form-site-header" %}
+
+<div class="form-page">
+    <main class="form-card">
+
+        <a href="{% url 'participation:dashboard' %}" class="back-link">
+            ← Kembali ke Dashboard
+        </a>
+
+        <div class="form-icon">✦</div>
+
+        <p class="form-eyebrow">KERKOL · COOLYA!</p>
+        <h1>Gabung Kelompok</h1>
+
+        <p class="form-description">
+            Yuk, bergabung dengan kelompokmu dan mulai
+            berkolaborasi menyelesaikan tugas bersama!
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-fields">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="form-submit">
+                Gabung Kelompok →
+            </button>
+        </form>
+
+        <p class="form-note">
+            Sudah punya kelompok? Pastikan kode undangan yang kamu masukkan benar.
+        </p>
+
+    </main>
+</div>
+
+</body>
+</html>

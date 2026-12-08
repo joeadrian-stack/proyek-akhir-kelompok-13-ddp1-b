@@ -1,0 +1,35 @@
+{% extends "lost_found/base.html" %}
+
+{% block title %}Ajukan sengketa{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{% url 'lost_found:detail' item.pk %}">← Kembali</a>
+
+<section class="form-shell narrow">
+  <p class="eyebrow">SENGKETA</p>
+  <h1>Ajukan sengketa untuk “{{ item.title }}”</h1>
+  <p class="muted">
+    Barang ini sudah diserahkan pada {{ handover.confirmed_at|date:"d M Y, H:i" }}.
+    Kalau kamu pemilik aslinya, jelaskan buktinya. Penemu dan admin akan melihat
+    pengajuanmu, dan penemu bisa menghubungimu lewat kontak yang kamu tulis.
+    Identitas lengkap penerima hanya bisa dibuka lewat penemu dan admin.
+  </p>
+
+  <form method="post" class="form-stack">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+    <p>
+      {{ field.label_tag }}
+      {{ field }}
+      {% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}
+      {{ field.errors }}
+    </p>
+    {% endfor %}
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">Ajukan sengketa</button>
+      <a class="button button-quiet" href="{% url 'lost_found:detail' item.pk %}">Batal</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

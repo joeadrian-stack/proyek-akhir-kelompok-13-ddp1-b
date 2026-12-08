@@ -1,0 +1,84 @@
+{% load static %}
+<script>
+  try {
+    if (window.localStorage.getItem("coolya-theme") === "dark") {
+      document.documentElement.dataset.theme = "dark";
+    }
+  } catch (error) {
+    console.error("Could not read the saved theme preference.", error);
+  }
+</script>
+<header class="site-header {{ header_class|default:'' }}">
+  <a class="brand" href="{% url 'home' %}">
+    <span class="brand-mark">C</span>
+    <span>CoolYa!</span>
+  </a>
+
+  <nav class="main-nav" aria-label="Navigasi utama">
+    <a
+      href="{% url 'home' %}"
+      {% if request.resolver_match.url_name == "home" %}class="is-active"{% endif %}
+      >Beranda{% if request.resolver_match.url_name == "home" %}<span class="nav-indicator" aria-hidden="true"></span>{% endif %}</a
+    >
+    <a
+      href="{% url 'notifications:list' %}"
+      {% if request.resolver_match.namespace == "notifications" %}class="is-active"{% endif %}
+      >Pengingat{% if request.resolver_match.namespace == "notifications" %}<span class="nav-indicator" aria-hidden="true"></span>{% endif %}</a
+    >
+    <a
+      href="{% url 'lost_found:list' %}"
+      {% if request.resolver_match.namespace == "lost_found" and request.resolver_match.url_name != "mine" %}class="is-active"{% endif %}
+      >Lost &amp; Found{% if request.resolver_match.namespace == "lost_found" and request.resolver_match.url_name != "mine" %}<span class="nav-indicator" aria-hidden="true"></span>{% endif %}</a
+    >
+    {% if user.is_authenticated %}
+    <a
+      href="{% url 'lost_found:mine' %}"
+      {% if request.resolver_match.url_name == "mine" and request.resolver_match.namespace == "lost_found" %}class="is-active"{% endif %}
+      >Laporan saya{% if request.resolver_match.url_name == "mine" and request.resolver_match.namespace == "lost_found" %}<span class="nav-indicator" aria-hidden="true"></span>{% endif %}</a
+    >
+    {% endif %}
+    <a
+      href="{% url 'participation:dashboard' %}"
+      {% if request.resolver_match.namespace == "participation" %}class="is-active"{% endif %}
+      >KerKool{% if request.resolver_match.namespace == "participation" %}<span class="nav-indicator" aria-hidden="true"></span>{% endif %}</a
+    >
+    <a
+      href="{% url 'games:index' %}"
+      {% if request.resolver_match.namespace == "games" %}class="is-active"{% endif %}
+      >Game{% if request.resolver_match.namespace == "games" %}<span class="nav-indicator" aria-hidden="true"></span>{% endif %}</a
+    >
+  </nav>
+
+  <div class="account-nav">
+    {% if user.is_authenticated %}
+    <span class="account-name">Halo, <b>{{ user.username }}</b></span>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button class="button button-primary button-small" type="submit">
+        Keluar
+      </button>
+    </form>
+    {% else %}
+    <a
+      class="button button-quiet button-small"
+      href="{% url 'login' %}?next={{ request.path|urlencode }}"
+      >Masuk</a
+    >
+    <a class="button button-primary button-small" href="{% url 'register' %}"
+      >Daftar</a
+    >
+    {% endif %}
+    <button
+      class="button button-quiet button-small theme-toggle"
+      type="button"
+      data-theme-toggle
+      aria-label="Aktifkan mode gelap"
+      aria-pressed="false"
+      title="Aktifkan mode gelap"
+    >
+      <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+      <span class="theme-toggle-label">Gelap</span>
+    </button>
+  </div>
+</header>
+<script src="{% static 'js/nav_transition.js' %}" defer></script>

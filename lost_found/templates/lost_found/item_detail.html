@@ -1,0 +1,197 @@
+{% extends "lost_found/base.html" %}
+
+{% block title %}{{ item.title }}{% endblock %}
+
+{% block extra_head %}
+<style>
+  .handover-code {
+    font-size: 1.9rem;
+    letter-spacing: 0.22em;
+    font-variant-numeric: tabular-nums;
+  }
+  .handover-note { white-space: normal; }
+  .dispute-form textarea {
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font: inherit;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<a class="back-link" href="{% url 'lost_found:list' %}">← Kembali ke daftar</a>
+
+<section class="detail-layout">
+  <div class="detail-media">
+    {% if item.image %}
+    <img src="{{ item.image.url }}" alt="Foto {{ item.title }}" />
+    {% else %}
+    <div class="detail-image-empty" aria-hidden="true">⌕</div>
+    {% endif %}
+  </div>
+
+  <div class="detail-copy">
+    <div class="item-meta" style="justify-content: flex-start">
+      <span class="pill {% if item.kind == 'lost' %}pill-peach{% else %}pill-green{% endif %}">
+        {{ item.get_kind_display }}
+      </span>
+      {% if item.status == 'resolved' %}
+      <span class="pill pill-lilac">Selesai</span>
+      {% elif item.status == 'handover' %}
+      <span class="pill pill-lilac">Diserahkan</span>
+      {% elif item.status == 'disputed' %}
+      <span class="pill pill-peach">Disengketakan</span>
+      {% endif %}
+    </div>
+
+    <h1>{{ item.title }}</h1>
+
+    <div class="detail-facts">
+      <div>
+        <span>Lokasi</span>
+        <strong>{{ item.location }}</strong>
+      </div>
+      <div>
+        <span>Tanggal</span>
+        <strong>{{ item.event_date|date:"d M Y" }}</strong>
+      </div>
+      <div>
+        <span>Kategori</span>
+        <strong>{{ item.get_category_display }}</strong>
+      </div>
+    </div>
+
+    <h2>Ciri-ciri</h2>
+    <p class="body-copy">{{ item.description|linebreaksbr }}</p>
+
+    <div class="contact-box">
+      <p class="eyebrow">KONTAK PELAPOR</p>
+      {% if user.is_authenticated %}
+      <strong>{{ item.contact }}</strong>
+      <small>Dilaporkan oleh {{ item.reporter.username }} · {{ item.created_at|date:"d M Y" }}</small>
+      {% else %}
+      <small>
+        <a href="{% url 'login' %}?next={{ request.path|urlencode }}"><strong>Masuk</strong></a>
+        untuk melihat kontak pelapor.
+      </small>
+      {% endif %}
+    </div>
+
+    {% if handover %}
+    <div class="contact-box">
+      <p class="eyebrow">CATATAN SERAH TERIMA</p>
+      <strong>Diserahkan kepada {{ recipient_display }}</strong>
+      <small>{{ handover.confirmed_at|date:"d M Y, H:i" }} · {{ handover.place }}</small>
+      {% if item.status == 'handover' or item.status == 'disputed' %}
+      <small class="handover-note">
+        Masa sengketa sampai {{ handover.dispute_deadline|date:"d M Y, H:i" }}.
+        Kalau ini barang milikmu dan kamu tidak mengenal penerimanya, ajukan sengketa.
+      </small>
+      {% endif %}
+      {% if not can_see_identity %}
+      <small class="handover-note">Nama penerima disamarkan untuk menjaga privasi.</small>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if is_owner and pending_handover %}
+    <div class="contact-box">
+      <p class="eyebrow">KODE SERAH TERIMA</p>
+      <strong class="handover-code">{{ pending_handover.code }}</strong>
+      <small class="handover-note">
+        Berlaku sampai {{ pending_handover.code_expires_at|date:"H:i" }}.
+        Berikan kode ini langsung ke orang yang barangnya kamu serahkan, setelah kamu
+        yakin dia pemilik aslinya. Penerima memasukkannya dari akunnya sendiri.
+      </small>
+      <form method="post" action="{% url 'lost_found:handover_cancel' item.pk %}" class="inline-form">
+        {% csrf_token %}
+        <button class="button button-quiet button-small" type="submit">Batalkan kode</button>
+      </form>
+    </div>
+    {% endif %}
+
+    {% if can_receive or can_dispute %}
+    <div class="form-actions inline-form">
+      {% if can_receive %}
+      <a class="button button-primary" href="{% url 'lost_found:handover_confirm' item.pk %}">
+        Saya penerima barang ini
+      </a>
+      {% endif %}
+      {% if can_dispute %}
+      <a class="button button-quiet" href="{% url 'lost_found:dispute_create' item.pk %}">
+        Ini barang saya, tapi sudah diserahkan ke orang lain
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% if disputes %}
+    <h2>Sengketa</h2>
+    {% for d in disputes %}
+    <div class="contact-box">
+      <p class="eyebrow">{{ d.get_status_display|upper }}</p>
+      <strong>Diajukan oleh {{ d.raised_by.username }} · {{ d.created_at|date:"d M Y, H:i" }}</strong>
+      <small class="handover-note">{{ d.message|linebreaksbr }}</small>
+      <small>Kontak: {{ d.contact }}</small>
+
+      {% if d.finder_response %}
+      <small class="handover-note"><strong>Tanggapan penemu:</strong> {{ d.finder_response|linebreaksbr }}</small>
+      {% endif %}
+      {% if d.admin_note %}
+      <small class="handover-note"><strong>Catatan admin:</strong> {{ d.admin_note|linebreaksbr }}</small>
+      {% endif %}
+
+      {% if is_owner and d.status == 'open' and not d.finder_response %}
+      <form method="post" action="{% url 'lost_found:dispute_respond' d.pk %}" class="dispute-form">
+        {% csrf_token %}
+        <label for="response-{{ d.pk }}"><small>Tanggapanmu sebagai penemu</small></label>
+        <textarea id="response-{{ d.pk }}" name="response" rows="3" required></textarea>
+        <button class="button button-primary button-small" type="submit">Kirim tanggapan</button>
+      </form>
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    {% if is_owner %}
+    <div class="form-actions inline-form">
+      {% if item.kind == 'found' and item.status == 'open' and not pending_handover %}
+      <a class="button button-primary" href="{% url 'lost_found:handover_start' item.pk %}">Serahkan barang</a>
+      {% elif pending_handover %}
+      <a class="button button-quiet" href="{% url 'lost_found:handover_start' item.pk %}">Buat kode baru</a>
+      {% endif %}
+
+      {% if not is_locked %}
+      <a class="button button-quiet" href="{% url 'lost_found:update' item.pk %}">Ubah</a>
+      {% endif %}
+
+      {% if item.status == 'open' or item.status == 'resolved' and not is_locked %}
+      <form method="post" action="{% url 'lost_found:toggle_resolved' item.pk %}">
+        {% csrf_token %}
+        <button class="button {% if item.kind == 'found' and item.status == 'open' %}button-quiet{% else %}button-primary{% endif %}" type="submit">
+          {% if item.status == 'resolved' %}Buka kembali{% elif item.kind == 'found' %}Tandai selesai tanpa serah terima{% else %}Tandai selesai{% endif %}
+        </button>
+      </form>
+      {% endif %}
+
+      {% if not is_locked %}
+      <form
+        method="post"
+        action="{% url 'lost_found:delete' item.pk %}"
+        onsubmit="return confirm('Hapus laporan ini? Tindakan ini tidak bisa dibatalkan.');"
+      >
+        {% csrf_token %}
+        <button class="button button-quiet" type="submit">Hapus</button>
+      </form>
+      {% endif %}
+    </div>
+    {% if is_locked %}
+    <p class="muted small">Laporan ini dikunci karena sudah punya catatan serah terima, supaya buktinya tetap utuh.</p>
+    {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
